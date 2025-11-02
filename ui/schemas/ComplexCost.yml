@@ -1,0 +1,16 @@
+type: object
+description: The calculated detailed cost structure for a composite or configured product.
+properties:
+  base:
+    $ref: 'BaseCost.yml'
+    description: Core material and overhead costs.
+  margin:
+    $ref: 'MarginCost.yml'
+    description: Calculated base pricing including markup.
+  tiered:
+    $ref: 'TieredCost.yml'
+    description: Calculated prices based on volume discount tiers.
+required:
+  - base
+  - margin
+  - tiered

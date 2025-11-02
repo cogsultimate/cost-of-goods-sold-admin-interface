@@ -1,0 +1,43 @@
+type: object
+description: Represents a fixed cost or percentage value, such as a tax or overhead.
+properties:
+  id:
+    type: integer
+    format: int32
+    description: Unique identifier for the fixed value.
+    example: 7
+  description:
+    type: string
+    description: Description of the value (e.g., "VAT", "Generic Overhead").
+    example: "Generic Overhead"
+  cost:
+    type: number
+    format: float
+    description: The cost or percentage value.
+    example: 3.0
+  active:
+    type: number
+    format: integer
+    description: Should be included in the calculation.
+    example: 1
+  created_by:
+    type: string
+    description: User ID that created the record.
+    example: ""
+  created_at:
+    type: string
+    format: date-time
+    description: Timestamp of record creation.
+    example: "2025-10-06 14:06:13"
+  updated_by:
+    type: string
+    description: User ID that last modified the record.
+    example: ""
+  updated_at:
+    type: string
+    format: date-time
+    description: Timestamp of the last modification.
+    example: "2025-10-06 14:06:13"
+required:
+  - description
+  - cost

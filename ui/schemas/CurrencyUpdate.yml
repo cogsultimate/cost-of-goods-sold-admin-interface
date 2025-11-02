@@ -1,0 +1,11 @@
+type: object
+description: Schema for updating an existing Currency record. All fields are optional for partial updates.
+properties:
+  description:
+    $ref: 'Currency.yml#/properties/description'
+  exchange_rate:
+    $ref: 'Currency.yml#/properties/exchange_rate'
+  show_on_print:
+    $ref: 'Currency.yml#/properties/show_on_print'
+required:
+  - updated_by # Assuming you always require the user performing the update

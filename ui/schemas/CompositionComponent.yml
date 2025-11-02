@@ -1,0 +1,51 @@
+type: object
+description: An item (raw material, sub-product, or finished good) required for the composite.
+properties:
+  component_id:
+    type: integer
+    format: int32
+    description: Foreign key ID referencing the required product/item.
+    example: 3
+  cost:
+    type: number
+    format: float
+    description: The cost of the component.
+    example: 11000.0
+  overhead_charge:
+    type: number
+    format: float
+    description: Additional fixed or variable charge for using this component.
+    example: 33.0
+  required_qty:
+    type: number
+    format: float
+    description: The quantity of the component needed to make one unit of the composite.
+    example: 1.0
+  subcomponents:
+    type: array
+    nullable: true
+    description: Nested composition/BOM for this component (if it's also a composite).
+    items:
+      $ref: 'CompositionComponent.yml'
+  processes:
+    type: array
+    nullable: true
+    description: List of processes specifically applied to this component.
+    items:
+      $ref: 'CompositionProcess.yml'
+  _labels:
+    type: object
+    description: Human-readable labels for related foreign key IDs.
+    properties:
+      component_id:
+        type: string
+        description: The description/name of the related component (product or composite).
+        example: "Raw Material X"
+    required:
+      - component_id
+required:
+  - component_id
+  - cost
+  - overhead_charge
+  - required_qty
+  - _labels

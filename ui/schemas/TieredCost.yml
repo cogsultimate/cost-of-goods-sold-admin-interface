@@ -1,0 +1,13 @@
+type: object
+description: Map of minimum quantities (as strings) to their tier details.
+additionalProperties:
+  $ref: 'TierDetail.yml'
+example:
+  '1':
+    discount_perc: 75
+    unit_price: 31899.94
+    tier_total_value: 31899.94
+  '5':
+    discount_perc: 65
+    unit_price: 30077.09
+    tier_total_value: 150385.46

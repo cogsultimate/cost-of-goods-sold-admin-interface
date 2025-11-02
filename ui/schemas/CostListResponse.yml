@@ -1,0 +1,16 @@
+type: object
+description: The standard paginated response structure for the costs list.
+properties:
+  data:
+    type: array
+    description: List of CostProduct objects for the current page.
+    items:
+      $ref: 'CostProduct.yml'
+  pagination:
+    $ref: 'Pagination.yml'
+  links:
+    $ref: 'Links.yml'
+required:
+  - data
+  - pagination
+  - links

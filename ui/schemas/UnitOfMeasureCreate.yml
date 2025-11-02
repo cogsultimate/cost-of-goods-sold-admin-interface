@@ -1,0 +1,14 @@
+type: object
+description: Schema for creating a new UnitOfMeasure record.
+properties:
+  name:
+    $ref: 'UnitOfMeasure.yml#/properties/name'
+  units:
+    $ref: 'UnitOfMeasure.yml#/properties/units'
+  is_package:
+    $ref: 'UnitOfMeasure.yml#/properties/is_package'
+required:
+  - name
+  - units
+  - is_package
+  - created_by

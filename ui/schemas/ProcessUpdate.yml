@@ -1,0 +1,11 @@
+type: object
+description: Schema for updating an existing Process record.
+properties:
+  description:
+    $ref: 'Process.yml#/properties/description'
+  currency_id:
+    $ref: 'Process.yml#/properties/currency_id'
+  cost:
+    $ref: 'Process.yml#/properties/cost'
+required:
+  - updated_by

@@ -1,0 +1,15 @@
+type: object
+description: Bill of Materials (BOM) structure detailing components and processes.
+properties:
+  processes:
+    type: array
+    description: List of high-level processes required to assemble the final composite product.
+    items:
+      $ref: 'CompositionProcess.yml'
+  components:
+    type: array
+    description: List of components (products/raw materials) required for assembly.
+    items:
+      $ref: 'CompositionComponent.yml'
+required:
+  - components

@@ -1,0 +1,9 @@
+type: object
+description: Schema for updating an existing SubFamily record.
+properties:
+  description:
+    $ref: 'SubFamily.yml#/properties/description'
+  code:
+    $ref: 'SubFamily.yml#/properties/code'
+required:
+  - updated_by

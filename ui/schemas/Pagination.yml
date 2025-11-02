@@ -1,0 +1,24 @@
+type: object
+description: Metadata for result set pagination.
+properties:
+  page:
+    type: integer
+    description: The current page number.
+    example: 1
+  total_pages:
+    type: integer
+    description: The total number of pages available.
+    example: 1
+  total_items:
+    type: integer
+    description: The total number of items in the entire collection.
+    example: 6
+  page_size:
+    type: integer
+    description: The maximum number of items per page.
+    example: 20
+required:
+  - page
+  - total_pages
+  - total_items
+  - page_size

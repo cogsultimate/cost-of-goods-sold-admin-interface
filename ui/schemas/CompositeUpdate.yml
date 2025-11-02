@@ -1,0 +1,42 @@
+type: object
+description: Schema for updating the composition of an existing Composite product record.
+properties:
+  composition:
+    $ref: 'CompositionUpdateBody.yml'
+    description: The full replacement Bill of Materials (BOM) structure.
+  updated_by:
+    type: string
+    description: User ID that last modified the record.
+  tax_profile_id:
+    type: integer
+    format: int32
+    description: Foreign key ID referencing the applicable surcharge profile.
+    example: 2
+  family_id:
+    type: integer
+    format: int32
+    description: Foreign key ID referencing the associated product family.
+    example: 1
+  subfamily_id:
+    type: integer
+    format: int32
+    description: Foreign key ID referencing the associated product subfamily.
+    example: 3
+  barcode_type_1_id:
+    type: integer
+    format: int32
+    description: Foreign key ID referencing the primary barcode type/segment.
+    example: 101
+  barcode_type_2_id:
+    type: integer
+    format: int32
+    description: Foreign key ID referencing the secondary barcode type/segment.
+    example: 202
+  description:
+    type: string
+    description: A detailed description of the composite product.
+    maxLength: 500
+    example: "A composite product consisting of various components assembled together."
+required:
+  - composition
+  - updated_by

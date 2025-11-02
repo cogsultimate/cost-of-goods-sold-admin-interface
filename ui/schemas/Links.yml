@@ -1,0 +1,22 @@
+type: object
+description: Navigation links for paginated results.
+properties:
+  self:
+    type: string
+    format: uri
+    description: Link to the current page.
+    example: "v1/processes?page=1"
+  next:
+    type: string
+    format: uri
+    nullable: true
+    description: Link to the next page (null if on the last page).
+    example: null
+  prev:
+    type: string
+    format: uri
+    nullable: true
+    description: Link to the previous page (null if on the first page).
+    example: null
+required:
+  - self

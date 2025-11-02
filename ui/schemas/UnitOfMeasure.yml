@@ -1,0 +1,43 @@
+type: object
+description: Represents a unit of measure, potentially including packaging details and fixed costs.
+properties:
+  id:
+    type: integer
+    format: int32
+    description: Unique identifier for the unit of measure.
+    example: 1
+  name:
+    type: string
+    description: The name or abbreviation of the unit (e.g., "Unit", "kg", "Box of 12").
+    example: "Unit"
+  units:
+    type: integer
+    format: int32
+    description: The number of base units this measure represents (e.g., a "Box of 12" would have a value of 12).
+    example: 1
+  is_package:
+    type: integer
+    description: Boolean indicator (0 or 1) indicating if this unit represents a package or composite unit.
+    example: 0
+  created_by:
+    type: string
+    description: User ID that created the record.
+    example: ""
+  created_at:
+    type: string
+    format: date-time
+    description: Timestamp of record creation.
+    example: "2025-10-06 14:06:13"
+  updated_by:
+    type: string
+    description: User ID that last modified the record.
+    example: ""
+  updated_at:
+    type: string
+    format: date-time
+    description: Timestamp of the last modification.
+    example: "2025-10-06 14:06:13"
+required:
+  - name
+  - units
+  - is_package

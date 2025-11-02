@@ -1,0 +1,16 @@
+type: object
+description: The standard paginated response structure for the currency list.
+properties:
+  data:
+    type: array
+    description: List of Currency objects for the current page.
+    items:
+      $ref: 'Currency.yml'
+  pagination:
+    $ref: 'Pagination.yml'
+  links:
+    $ref: 'Links.yml'
+required:
+  - data
+  - pagination
+  - links

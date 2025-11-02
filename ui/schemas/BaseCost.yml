@@ -1,0 +1,26 @@
+type: object
+description: Fundamental cost structure of the item.
+properties:
+  cogs_total:
+    type: number
+    format: float
+    description: Cost of Goods Sold (COGS) total, including raw material and any internal overhead.
+    example: 16571.401
+  internal_overhead_perc:
+    type: number
+    format: float
+    description: Internal overhead applied as a percentage.
+    example: 0
+  overhead_amount:
+    type: number
+    format: float
+    description: The monetary amount of the internal overhead.
+    example: 0
+  raw_material_cost:
+    type: number
+    format: float
+    description: The cost of all raw materials/components.
+    example: 16571.401
+required:
+  - cogs_total
+  - raw_material_cost

@@ -1,0 +1,22 @@
+type: object
+description: A manufacturing or assembly step required for the product/component (Input schema).
+properties:
+  cost:
+    type: number
+    format: float
+    description: The cost associated with this process step.
+    example: 1.0
+  required_qty:
+    type: number
+    format: float
+    description: The required quantity/duration of this process.
+    example: 1.0
+  process_id:
+    type: integer
+    format: int32
+    description: Foreign key ID referencing the process definition.
+    example: 7
+required:
+  - cost
+  - required_qty
+  - process_id

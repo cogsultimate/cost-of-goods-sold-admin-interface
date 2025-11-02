@@ -1,0 +1,56 @@
+type: object
+description: Schema for creating a new Product record.
+properties:
+  vendor_id:
+    $ref: 'Product.yml#/properties/vendor_id'
+  family_id:
+    $ref: 'Product.yml#/properties/family_id'
+  subfamily_id:
+    $ref: 'Product.yml#/properties/subfamily_id'
+  article_number:
+    $ref: 'Product.yml#/properties/article_number'
+  barcode_1_id:
+    $ref: 'Product.yml#/properties/barcode_1_id'
+  barcode_2_id:
+    $ref: 'Product.yml#/properties/barcode_2_id'
+  description:
+    $ref: 'Product.yml#/properties/description'
+  cost:
+    $ref: 'Product.yml#/properties/cost'
+  purchase_quantity:
+    $ref: 'Product.yml#/properties/purchase_quantity'
+  currency_id:
+    $ref: 'Product.yml#/properties/currency_id'
+  unit_of_measure_id:
+    $ref: 'Product.yml#/properties/unit_of_measure_id'
+  markup_perc_wholesale:
+    $ref: 'Product.yml#/properties/markup_perc_wholesale'
+  markup_perc_retail:
+    $ref: 'Product.yml#/properties/markup_perc_retail'
+  volume_discounts:
+    type: array
+    description: Initial volume discount rules to apply. Note - `product_id` is excluded here.
+    items:
+      type: object
+      properties:
+        min_quantity:
+          $ref: 'VolumeDiscount.yml#/properties/min_quantity'
+        price_retained_perc:
+          $ref: 'VolumeDiscount.yml#/properties/price_retained_perc'
+      required:
+        - min_quantity
+        - price_retained_perc
+  composition:
+    $ref: 'Product.yml#/properties/composition'
+required:
+  - vendor_id
+  - family_id
+  - article_number
+  - description
+  - cost
+  - purchase_quantity
+  - currency_id
+  - unit_of_measure_id
+  - markup_perc_wholesale
+  - markup_perc_retail
+  - created_by

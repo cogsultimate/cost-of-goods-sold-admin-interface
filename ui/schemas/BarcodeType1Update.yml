@@ -1,0 +1,9 @@
+type: object
+description: Schema for updating an existing BarcodeType1 record.
+properties:
+  description:
+    $ref: 'BarcodeType1.yml#/properties/description'
+  code:
+    $ref: 'BarcodeType1.yml#/properties/code'
+required:
+  - updated_by

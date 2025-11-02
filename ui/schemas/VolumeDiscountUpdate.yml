@@ -1,0 +1,12 @@
+type: object
+description: Schema for updating an existing VolumeDiscount record.
+properties:
+  product_id: # Added product_id back
+    $ref: 'VolumeDiscount.yml#/properties/product_id'
+  min_quantity:
+    $ref: 'VolumeDiscount.yml#/properties/min_quantity'
+  price_retained_perc:
+    $ref: 'VolumeDiscount.yml#/properties/price_retained_perc'
+required:
+  - product_id # Made product_id required for updates
+  - updated_by

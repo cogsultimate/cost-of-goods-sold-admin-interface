@@ -1,0 +1,65 @@
+type: object
+description: Represents a supplier or service provider.
+properties:
+  id:
+    type: integer
+    format: int32
+    description: Unique identifier for the vendor.
+    example: 1
+  name:
+    type: string
+    description: The full name or business name of the vendor.
+    example: "Default"
+  address:
+    type: string
+    description: The vendor's street address.
+    example: "Street N."
+  city:
+    type: string
+    description: The city where the vendor is located.
+    example: "City"
+  phone:
+    type: number
+    description: The vendor's contact phone number.
+    example: 12345
+  email:
+    type: string
+    format: email
+    description: The vendor's contact email address.
+    example: "notareal@address.com"
+  code:
+    type: integer
+    format: int32
+    description: A unique numeric code assigned to the vendor.
+    example: 51
+  created_by:
+    type: string
+    description: User ID that created the record.
+    example: ""
+  created_at:
+    type: string
+    format: date-time
+    description: Timestamp of record creation.
+    example: "2025-10-06 14:06:13"
+  updated_by:
+    type: string
+    description: User ID that last modified the record.
+    example: ""
+  updated_at:
+    type: string
+    format: date-time
+    description: Timestamp of the last modification.
+    example: "2025-10-06 14:06:13"
+  _labels:
+    type: object
+    description: Human-readable labels for related foreign key IDs.
+    properties: {}
+    required: []
+required:
+  - name
+  - address
+  - city
+  - phone
+  - email
+  - code
+  - _labels

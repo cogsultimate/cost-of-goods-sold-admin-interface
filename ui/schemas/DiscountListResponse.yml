@@ -1,0 +1,16 @@
+type: object
+description: The standard paginated response structure for the discount rules list.
+properties:
+  data:
+    type: array
+    description: List of Discount objects for the current page.
+    items:
+      $ref: 'Discount.yml'
+  pagination:
+    $ref: 'Pagination.yml'
+  links:
+    $ref: 'Links.yml'
+required:
+  - data
+  - pagination
+  - links

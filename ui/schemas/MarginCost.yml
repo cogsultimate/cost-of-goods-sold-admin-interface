@@ -1,0 +1,34 @@
+type: object
+description: Calculated pricing based on markup and included levies.
+properties:
+  mark_up_perc:
+    type: number
+    format: float
+    description: The markup percentage applied to the COGS to determine the base selling price.
+    example: 10
+  selling_price_base:
+    type: number
+    format: float
+    description: The base selling price before taxes/levies (COGS * (1 + markup)).
+    example: 18228.54
+  price_total_w_levies:
+    type: number
+    format: float
+    description: The final price including all applicable levies/surcharges.
+    example: 18228.54
+  included_levy_perc:
+    type: number
+    format: float
+    description: Total percentage of levies/surcharges included in the price.
+    example: 0
+  levy_amount:
+    type: number
+    format: float
+    description: The monetary amount of the internal overhead.
+    example: 0
+required:
+  - mark_up_perc
+  - selling_price_base
+  - price_total_w_levies
+  - included_levy_perc
+  - levy_amount

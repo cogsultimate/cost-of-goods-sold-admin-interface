@@ -1,0 +1,39 @@
+type: object
+description: A manufacturing or assembly step required for the product/component.
+properties:
+  cost:
+    type: number
+    format: float
+    description: The cost associated with this process step.
+    example: 1.0
+  relative_cost:
+    type: number
+    format: float
+    description: The process own cost.
+    example: 1.0
+  required_qty:
+    type: number
+    format: float
+    description: The required quantity/duration of this process.
+    example: 1.0
+  process_id:
+    type: integer
+    format: int32
+    description: Foreign key ID referencing the process definition.
+    example: 7
+  _labels:
+    type: object
+    description: Human-readable labels for related foreign key IDs.
+    properties:
+      process_id:
+        type: string
+        description: The description of the related process.
+        example: "Cutting Fabric"
+    required:
+      - process_id
+required:
+  - cost
+  - required_qty
+  - process_id
+  - _labels
+  - relative_cost

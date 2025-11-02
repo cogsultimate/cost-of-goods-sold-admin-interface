@@ -1,0 +1,11 @@
+type: object
+description: Detailed pricing structure for a single price type (wholesale or retail).
+properties:
+  margin:
+    $ref: 'MarginPrice.yml'
+    description: Base price and levy calculation.
+  tiered:
+    $ref: 'TieredPrice.yml'
+    description: Volume discount adjusted prices.
+required:
+  - margin

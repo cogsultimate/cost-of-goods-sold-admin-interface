@@ -1,0 +1,23 @@
+type: object
+description: Schema for creating a new Vendor record.
+properties:
+  name:
+    $ref: 'Vendor.yml#/properties/name'
+  address:
+    $ref: 'Vendor.yml#/properties/address'
+  city:
+    $ref: 'Vendor.yml#/properties/city'
+  phone:
+    $ref: 'Vendor.yml#/properties/phone'
+  email:
+    $ref: 'Vendor.yml#/properties/email'
+  code:
+    $ref: 'Vendor.yml#/properties/code'
+required:
+  - name
+  - address
+  - city
+  - phone
+  - email
+  - code
+  - created_by

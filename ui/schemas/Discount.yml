@@ -1,0 +1,56 @@
+type: object
+description: Defines a volume discount rule for a specific product.
+properties:
+  id:
+    type: integer
+    format: int32
+    description: Unique identifier for the discount rule.
+    example: 44
+  product_id:
+    type: integer
+    format: int32
+    description: Foreign key ID referencing the product this rule applies to.
+    example: 4
+  min_quantity:
+    type: integer
+    format: int32
+    description: The minimum quantity required to qualify for this discount tier.
+    example: 5
+  price_retained_perc:
+    type: number
+    format: float
+    description: The percentage of the calculated price that is retained/charged (100 - discount_percent). A value of 75 means a 25% discount.
+    example: 65.0
+  created_by:
+    type: string
+    description: User ID that created the record.
+    example: ""
+  created_at:
+    type: string
+    format: date-time
+    description: Timestamp of record creation.
+    example: "2025-10-06 14:06:13"
+  updated_by:
+    type: string
+    description: User ID that last modified the record.
+    example: ""
+  updated_at:
+    type: string
+    format: date-time
+    description: Timestamp of the last modification.
+    example: "2025-10-06 14:06:13"
+  _labels:
+    type: object
+    description: Human-readable labels for related foreign key IDs.
+    properties:
+      product_id:
+        type: string
+        description: The description/name of the related product.
+        example: "Some Product Name"
+    required:
+      - product_id
+required:
+  - product_id
+  - min_quantity
+  - price_retained_perc
+  - _labels

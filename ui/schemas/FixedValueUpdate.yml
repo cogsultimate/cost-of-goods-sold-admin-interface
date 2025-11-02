@@ -1,0 +1,11 @@
+type: object
+description: Schema for updating an existing FixedValue record.
+properties:
+  description:
+    $ref: 'FixedValue.yml#/properties/description'
+  cost:
+    $ref: 'FixedValue.yml#/properties/cost'
+  active:
+    $ref: 'FixedValue.yml#/properties/active'
+required:
+  - updated_by

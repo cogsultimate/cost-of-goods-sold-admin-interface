@@ -1,0 +1,9 @@
+type: object
+description: Schema for updating an existing Family record.
+properties:
+  description:
+    $ref: 'Family.yml#/properties/description'
+  code:
+    $ref: 'Family.yml#/properties/code'
+required:
+  - updated_by

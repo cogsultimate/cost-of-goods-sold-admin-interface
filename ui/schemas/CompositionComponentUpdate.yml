@@ -1,0 +1,29 @@
+type: object
+description: An item required for the composite (Input schema). Server calculates the 'cost'.
+properties:
+  component_id:
+    type: integer
+    format: int32
+    description: Foreign key ID referencing the required product/item.
+    example: 3
+  overhead_charge:
+    type: number
+    format: float
+    description: Additional fixed or variable charge for using this component.
+    example: 33.0
+  required_qty:
+    type: number
+    format: float
+    description: The quantity of the component needed to make one unit of the composite.
+    example: 1.0
+  processes:
+    type: array
+    nullable: true
+    description: List of processes specifically applied to this component.
+    items:
+      $ref: 'CompositionProcessUpdate.yml'
+  # The 'subcomponents' array is intentionally omitted if sub-BOMs are managed separately.
+required:
+  - component_id
+  - overhead_charge
+  - required_qty

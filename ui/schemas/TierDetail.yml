@@ -1,0 +1,22 @@
+type: object
+description: Cost and pricing details for a specific volume discount tier.
+properties:
+  discount_perc:
+    type: number
+    format: float
+    description: The effective discount percentage for this tier.
+    example: 75
+  unit_price:
+    type: number
+    format: float
+    description: The calculated price per unit at this tier, excluding taxes/levies.
+    example: 31899.94
+  tier_total_value:
+    type: number
+    format: float
+    description: The total value for the minimum quantity of this tier.
+    example: 31899.94
+required:
+  - discount_perc
+  - unit_price
+  - tier_total_value

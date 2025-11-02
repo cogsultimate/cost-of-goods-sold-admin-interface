@@ -1,0 +1,11 @@
+type: object
+description: Schema for creating a new BarcodeType1 record.
+properties:
+  description:
+    $ref: 'BarcodeType1.yml#/properties/description'
+  code:
+    $ref: 'BarcodeType1.yml#/properties/code'
+required:
+  - description
+  - code
+  - created_by

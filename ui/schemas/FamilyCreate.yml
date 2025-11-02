@@ -1,0 +1,11 @@
+type: object
+description: Schema for creating a new Family record.
+properties:
+  description:
+    $ref: 'Family.yml#/properties/description'
+  code:
+    $ref: 'Family.yml#/properties/code'
+required:
+  - description
+  - code
+  - created_by

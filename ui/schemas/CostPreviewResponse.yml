@@ -1,0 +1,10 @@
+type: object
+description: The calculated cost from the preview request.
+properties:
+  cost:
+    type: number
+    format: float
+    description: The calculated cost from the preview request.
+    example: 12345.67
+required:
+  - cost

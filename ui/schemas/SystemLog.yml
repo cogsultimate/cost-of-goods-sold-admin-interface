@@ -1,0 +1,42 @@
+type: object
+description: Represents a single system log entry detailing a change in a table.
+properties:
+  id:
+    type: integer
+    format: int32
+    description: Unique identifier for the log entry.
+    example: 15
+  table_name:
+    type: string
+    description: The name of the table where the change occurred.
+    example: "subfamilies"
+  details:
+    type: string
+    description: A JSON string detailing the changes. Can contain 'before' and 'after' states or direct field changes.
+    example: "{\"id\":\"8\",\"code\":[\"7\",\"8\"]}"
+  created_by:
+    type: string
+    description: User ID that created the log entry (often 'system').
+    example: "system"
+  created_at:
+    type: string
+    format: date-time
+    description: Timestamp of when the change was logged.
+    example: "2025-10-12 23:26:18"
+  updated_by:
+    type: string
+    nullable: true
+    description: User ID that last modified the log entry (usually null for system logs).
+    example: null
+  updated_at:
+    type: string
+    format: date-time
+    nullable: true
+    description: Timestamp of the last modification to the log entry (usually null for system logs).
+    example: "2025-10-12 23:26:18"
+required:
+  - id
+  - table_name
+  - details
+  - created_by
+  - created_at

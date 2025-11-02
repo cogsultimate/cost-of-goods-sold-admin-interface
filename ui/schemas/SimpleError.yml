@@ -1,0 +1,14 @@
+type: object
+description: Simple error response structure used across the API.
+properties:
+  error:
+    type: boolean
+    description: Always true for an error response.
+    example: true
+  message:
+    type: string
+    description: A human-readable description of the error.
+    example: "The specified currency_id was not found."
+required:
+  - error
+  - message

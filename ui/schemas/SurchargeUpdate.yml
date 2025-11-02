@@ -1,0 +1,11 @@
+type: object
+description: Schema for updating an existing Surcharge record.
+properties:
+  percentage:
+    $ref: 'Surcharge.yml#/properties/percentage'
+  code:
+    $ref: 'Surcharge.yml#/properties/code'
+  description:
+    $ref: 'Surcharge.yml#/properties/description'
+required:
+  - updated_by

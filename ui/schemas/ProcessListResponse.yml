@@ -1,0 +1,16 @@
+type: object
+description: The standard paginated response structure for the process list.
+properties:
+  data:
+    type: array
+    description: List of Process objects for the current page.
+    items:
+      $ref: 'Process.yml'
+  pagination:
+    $ref: 'Pagination.yml'
+  links:
+    $ref: 'Links.yml'
+required:
+  - data
+  - pagination
+  - links

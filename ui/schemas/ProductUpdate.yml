@@ -1,0 +1,44 @@
+type: object
+description: Schema for updating an existing Product record.
+properties:
+  vendor_id:
+    $ref: 'Product.yml#/properties/vendor_id'
+  family_id:
+    $ref: 'Product.yml#/properties/family_id'
+  subfamily_id:
+    $ref: 'Product.yml#/properties/subfamily_id'
+  article_number:
+    $ref: 'Product.yml#/properties/article_number'
+  barcode_1_id:
+    $ref: 'Product.yml#/properties/barcode_1_id'
+  barcode_2_id:
+    $ref: 'Product.yml#/properties/barcode_2_id'
+  description:
+    $ref: 'Product.yml#/properties/description'
+  cost:
+    $ref: 'Product.yml#/properties/cost'
+  purchase_quantity:
+    $ref: 'Product.yml#/properties/purchase_quantity'
+  currency_id:
+    $ref: 'Product.yml#/properties/currency_id'
+  unit_of_measure_id:
+    $ref: 'Product.yml#/properties/unit_of_measure_id'
+  markup_perc_wholesale:
+    $ref: 'Product.yml#/properties/markup_perc_wholesale'
+  markup_perc_retail:
+    $ref: 'Product.yml#/properties/markup_perc_retail'
+  # Added tax_profile_id to ProductUpdate schema
+  tax_profile_id:
+    type: integer
+    format: int32
+    description: Foreign key ID referencing the applicable surcharge profile.
+    example: 2
+  volume_discounts:
+    type: array
+    description: |
+      A full replacement list of volume discount rules. Existing rules not included will be deleted.
+      The array items should be defined by the VolumeDiscount schema.
+    items:
+      $ref: 'VolumeDiscount.yml'
+required:
+  - updated_by # Assuming you need to track who made the update

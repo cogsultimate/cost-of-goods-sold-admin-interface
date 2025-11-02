@@ -1,0 +1,2031 @@
+openapi: 3.0.3
+info:
+  title: CostWand
+  version: v1
+  description: |-
+    API for managing multi-level **BOM** cost calculations.
+
+    # most apis goo
+servers:
+  - url: https://snowy-surf-813b.cloud-kite.workers.dev/v1/
+    description: Production URL
+# --- PATHS ---
+paths:
+  /currencies:
+    get:
+      summary: Retrieves a paginated list of all currencies.
+      description: Probando11
+      operationId: getCurrencies
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$' # Optional: Add a pattern for comma-separated numbers
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of currencies and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/CurrencyListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters (e.g., page is zero or negative).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error. An unexpected server exception occurred.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new currency record.
+      operationId: createCurrency
+      requestBody:
+        description: Currency data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/CurrencyCreate.yml'
+      responses:
+        '201':
+          description: Currency successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Currency.yml'
+        '400':
+          description: Bad Request. Invalid or missing data in the request body.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '401':
+          description: Unauthorized. Authentication is missing or invalid.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /currencies/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the currency to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing currency record by ID.
+      operationId: updateCurrency
+      requestBody:
+        description: Currency data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/CurrencyUpdate.yml'
+      responses:
+        '200':
+          description: Currency successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Currency.yml'
+        '400':
+          description: Bad Request. Invalid data in the request body.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The currency ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes a currency record by ID.
+      operationId: deleteCurrency
+      responses:
+        '204':
+          description: Currency successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The currency ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '409':
+          description: Conflict. Cannot delete due to existing foreign key dependencies.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+  /processes:
+    get:
+      summary: Retrieves a paginated list of all production processes.
+      operationId: getProcesses
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of processes and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/ProcessListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new production process record.
+      operationId: createProcess
+      requestBody:
+        description: Process data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/ProcessCreate.yml'
+      responses:
+        '201':
+          description: Process successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Process.yml'
+        '400':
+          description: Bad Request. Invalid data (e.g., missing fields, invalid currency_id).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '401':
+          description: Unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /processes/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the process to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing process record by ID.
+      operationId: updateProcess
+      requestBody:
+        description: Process data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/ProcessUpdate.yml'
+      responses:
+        '200':
+          description: Process successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Process.yml'
+        '400':
+          description: Bad Request. Invalid data (e.g., cost is negative, invalid currency_id).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The process ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes a process record by ID.
+      operationId: deleteProcess
+      responses:
+        '204':
+          description: Process successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The process ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '409':
+          description: Conflict. Cannot delete due to existing resource dependencies.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+  /fixed_values:
+    get:
+      summary: Retrieves a paginated list of all fixed cost values (e.g., surcharge, overhead).
+      operationId: getFixedValues
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of fixed values and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/FixedValueListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new fixed cost value record.
+      operationId: createFixedValue
+      requestBody:
+        description: Fixed value data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/FixedValueCreate.yml'
+      responses:
+        '201':
+          description: Fixed value successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/FixedValue.yml'
+        '400':
+          description: Bad Request. Invalid or missing data in the request body.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /fixed_values/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the fixed value to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing fixed value record by ID.
+      operationId: updateFixedValue
+      requestBody:
+        description: Fixed value data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/FixedValueUpdate.yml'
+      responses:
+        '200':
+          description: Fixed value successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/FixedValue.yml'
+        '400':
+          description: Bad Request. Invalid data (e.g., cost is non-numeric).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The fixed value ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes a fixed value record by ID.
+      operationId: deleteFixedValue
+      responses:
+        '204':
+          description: Fixed value successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The fixed value ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+  /barcode_1:
+    get:
+      summary: Retrieves a paginated list of Barcode/Code Segment Type 1 definitions.
+      operationId: getBarcodeType1
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of barcode definitions and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/BarcodeType1ListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new Barcode/Code Segment Type 1 record.
+      operationId: createBarcodeType1
+      requestBody:
+        description: Barcode data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/BarcodeType1Create.yml'
+      responses:
+        '201':
+          description: Barcode successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/BarcodeType1.yml'
+        '400':
+          description: Bad Request. Invalid or missing data (e.g., code already exists).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /barcode_1/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the Barcode/Code Segment to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing Barcode/Code Segment Type 1 record by ID.
+      operationId: updateBarcodeType1
+      requestBody:
+        description: Barcode data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/BarcodeType1Update.yml'
+      responses:
+        '200':
+          description: Barcode successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/BarcodeType1.yml'
+        '400':
+          description: Bad Request. Invalid data (e.g., code field is non-numeric).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The Barcode ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes a Barcode/Code Segment Type 1 record by ID.
+      operationId: deleteBarcodeType1
+      responses:
+        '204':
+          description: Barcode successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The Barcode ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+  /barcode_2:
+    get:
+      summary: Retrieves a paginated list of Barcode/Code Segment Type 2 definitions.
+      operationId: getBarcodeType2
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of barcode definitions and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/BarcodeType2ListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new Barcode/Code Segment Type 2 record.
+      operationId: createBarcodeType2
+      requestBody:
+        description: Barcode data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/BarcodeType2Create.yml'
+      responses:
+        '201':
+          description: Barcode successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/BarcodeType2.yml'
+        '400':
+          description: Bad Request. Invalid or missing data (e.g., code already exists).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /barcode_2/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the Barcode/Code Segment to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing Barcode/Code Segment Type 2 record by ID.
+      operationId: updateBarcodeType2
+      requestBody:
+        description: Barcode data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/BarcodeType2Update.yml'
+      responses:
+        '200':
+          description: Barcode successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/BarcodeType2.yml'
+        '400':
+          description: Bad Request. Invalid data (e.g., code field is non-numeric).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The Barcode ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes a Barcode/Code Segment Type 2 record by ID.
+      operationId: deleteBarcodeType2
+      responses:
+        '204':
+          description: Barcode successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The Barcode ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+  /families:
+    get:
+      summary: Retrieves a paginated list of all item families or categories.
+      operationId: getFamilies
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of families and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/FamilyListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new item family record.
+      operationId: createFamily
+      requestBody:
+        description: Family data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/FamilyCreate.yml'
+      responses:
+        '201':
+          description: Family successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Family.yml'
+        '400':
+          description: Bad Request. Invalid or missing data (e.g., code already exists).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /families/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the family to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing item family record by ID.
+      operationId: updateFamily
+      requestBody:
+        description: Family data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/FamilyUpdate.yml'
+      responses:
+        '200':
+          description: Family successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Family.yml'
+        '400':
+          description: Bad Request. Invalid data.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The family ID does not exist.
+          content:
+                schema:
+                  $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes an item family record by ID.
+      operationId: deleteFamily
+      responses:
+        '204':
+          description: Family successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The family ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '409':
+          description: Conflict. Cannot delete due to existing item dependencies.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+  /subfamilies:
+    get:
+      summary: Retrieves a paginated list of all item subfamilies or categories.
+      operationId: getSubFamilies
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of subfamilies and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SubFamilyListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new item subfamily record.
+      operationId: createSubFamily
+      requestBody:
+        description: SubFamily data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/SubFamilyCreate.yml'
+      responses:
+        '201':
+          description: SubFamily successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SubFamily.yml'
+        '400':
+          description: Bad Request. Invalid or missing data (e.g., code already exists).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /subfamilies/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the subfamily to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing item subfamily record by ID.
+      operationId: updateSubFamily
+      requestBody:
+        description: SubFamily data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/SubFamilyUpdate.yml'
+      responses:
+        '200':
+          description: Family successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SubFamily.yml'
+        '400':
+          description: Bad Request. Invalid data.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The family ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes an item subfamily record by ID.
+      operationId: deleteSubFamily
+      responses:
+        '204':
+          description: SubFamily successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The subfamily ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '409':
+          description: Conflict. Cannot delete due to existing item dependencies.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /units_of_measure:
+    get:
+      summary: Retrieves a paginated list of all units of measure.
+      operationId: getUnitsOfMeasure
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of units of measure and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/UnitOfMeasureListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new unit of measure record.
+      operationId: createUnitOfMeasure
+      requestBody:
+        description: Unit of measure data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/UnitOfMeasureCreate.yml'
+      responses:
+        '201':
+          description: Unit of measure successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/UnitOfMeasure.yml'
+        '400':
+          description: Bad Request. Invalid or missing data.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /units_of_measure/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the unit of measure to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing unit of measure record by ID.
+      operationId: updateUnitOfMeasure
+      requestBody:
+        description: Unit of measure data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/UnitOfMeasureUpdate.yml'
+      responses:
+        '200':
+          description: Unit of measure successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/UnitOfMeasure.yml'
+        '400':
+          description: Bad Request. Invalid data.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The unit of measure ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes a unit of measure record by ID.
+      operationId: deleteUnitOfMeasure
+      responses:
+        '204':
+          description: Unit of measure successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The unit of measure ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '409':
+          description: Conflict. Cannot delete due to existing item/stock dependencies.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /products:
+    get:
+      summary: Retrieves a paginated list of all products.
+      operationId: getProducts
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of products and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/ProductListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new product record.
+      operationId: createProduct
+      requestBody:
+        description: Product data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/ProductCreate.yml'
+      responses:
+        '201':
+          description: Product successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Product.yml'
+        '400':
+          description: Bad Request. Invalid data, often due to foreign key errors (vendor, family, currency, etc.).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /products/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the product to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing product record by ID.
+      operationId: updateProduct
+      requestBody:
+        description: Product data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/ProductUpdate.yml'
+      responses:
+        '200':
+          description: Product successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Product.yml'
+        '400':
+          description: Bad Request. Invalid data.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The product ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes a product record by ID.
+      operationId: deleteProduct
+      responses:
+        '204':
+          description: Product successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The product ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '409':
+          description: Conflict. Cannot delete due to existing order dependencies.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /vendors:
+    get:
+      summary: Retrieves a paginated list of all vendors (suppliers/service providers).
+      operationId: getVendors
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of vendors and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/VendorListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new vendor record.
+      operationId: createVendor
+      requestBody:
+        description: Vendor data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/VendorCreate.yml'
+      responses:
+        '201':
+          description: Vendor successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Vendor.yml'
+        '400':
+          description: Bad Request. Invalid or missing data (e.g., code already exists, invalid state_id).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /vendors/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the vendor to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing vendor record by ID.
+      operationId: updateVendor
+      requestBody:
+        description: Vendor data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/VendorUpdate.yml'
+      responses:
+        '200':
+          description: Vendor successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Vendor.yml'
+        '400':
+          description: Bad Request. Invalid data (e.g., invalid phone format).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The vendor ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes a vendor record by ID.
+      operationId: deleteVendor
+      responses:
+        '204':
+          description: Vendor successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The vendor ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '409':
+          description: Conflict. Cannot delete due to existing product or transaction dependencies.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /discounts:
+    get:
+      summary: Retrieves a paginated list of all product volume discount rules.
+      operationId: getDiscounts
+      parameters:
+        - name: product_id
+          in: query
+          description: Filter discounts by a specific product ID.
+          required: false
+          schema:
+            type: integer
+            format: int32
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of volume discount rules and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/DiscountListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new volume discount rule for a product.
+      operationId: createDiscount
+      requestBody:
+        description: Discount rule data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/DiscountCreate.yml'
+      responses:
+        '201':
+          description: Discount rule successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Discount.yml'
+        '400':
+          description: Bad Request. Invalid or missing data (e.g., non-existent product_id, overlapping min_quantity).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /discounts/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the discount rule to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing volume discount rule by ID.
+      operationId: updateDiscount
+      requestBody:
+        description: Discount rule data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/DiscountUpdate.yml'
+      responses:
+        '200':
+          description: Discount rule successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Discount.yml'
+        '400':
+          description: Bad Request. Invalid data.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The discount ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes a volume discount rule by ID.
+      operationId: deleteDiscount
+      responses:
+        '204':
+          description: Discount rule successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The discount ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /surcharges:
+    get:
+      summary: Retrieves a paginated list of all defined surcharges.
+      operationId: getSurcharges
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of surcharges and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SurchargeListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    post:
+      summary: Creates a new surcharge record.
+      operationId: createSurcharge
+      requestBody:
+        description: Surcharge data to create.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/SurchargeCreate.yml'
+      responses:
+        '201':
+          description: Surcharge successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Surcharge.yml'
+        '400':
+          description: Bad Request. Invalid or missing data (e.g., code already exists).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /surcharges/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the surcharge to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing surcharge record by ID.
+      operationId: updateSurcharge
+      requestBody:
+        description: Surcharge data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/SurchargeUpdate.yml'
+      responses:
+        '200':
+          description: Surcharge successfully updated. Returns the updated object.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/Surcharge.yml'
+        '400':
+          description: Bad Request. Invalid data (e.g., percentage outside valid range).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The surcharge ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes a surcharge record by ID.
+      operationId: deleteSurcharge
+      responses:
+        '204':
+          description: Surcharge successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The surcharge ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '409':
+          description: Conflict. Cannot delete due to existing transaction/pricing dependencies.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /composites:
+    get:
+      summary: Retrieves a paginated list of all composite products (BOMs).
+      operationId: getComposites
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of composite products and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/CompositeListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /composites/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the composite product to update or delete.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    
+    put:
+      summary: Updates an existing composite product record by ID.
+      operationId: updateComposite
+      parameters:
+        - name: _preview
+          in: query
+          description: If set to `true`, the save operation will be simulated, and the response will contain only the calculated cost of the composite, instead of the full updated composite object.
+          required: false
+          schema:
+            type: boolean
+            default: false
+      requestBody:
+        description: Composite product data to update.
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: 'schemas/CompositeUpdate.yml'
+      responses:
+        '200':
+          description: |
+            **Successful Update (when `_preview` is not used or `false`):**
+            Composite product successfully updated. Returns the updated object.
+            
+            **Successful Preview (when `_preview=true`):**
+            The save operation was simulated, and the calculated cost of the composite is returned.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: 'schemas/Composite.yml'
+                  - $ref: 'schemas/CostPreviewResponse.yml'
+              examples:
+                fullUpdate:
+                  summary: Full Composite Update Response
+                  value:
+                    id: 123
+                    vendor_id: 1
+                    family_id: 2
+                    article_number: 1
+                    description: "Updated T-shirt"
+                    tax_profile_id: 2
+                    markup_perc_wholesale: 10.0
+                    markup_perc_retail: 30.0
+                    composition:
+                      components: []
+                    _labels:
+                      vendor_id: "Vendor A"
+                      family_id: "Apparel"
+                      subfamily_id: "T-Shirts"
+                      barcode_1_id: "Color Black"
+                      barcode_2_id: "Size M"
+                      tax_profile_id: "Standard 10%"
+                costPreview:
+                  summary: Cost Preview Response
+                  value:
+                    cost: 12345.67
+        '400':
+          description: Bad Request. Invalid data (e.g., recursive composition detected).
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '404':
+          description: Not Found. The composite product ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+    delete:
+      summary: Deletes a composite product record by ID.
+      operationId: deleteComposite
+      responses:
+        '204':
+          description: Composite product successfully deleted. No content is returned.
+        '404':
+          description: Not Found. The composite product ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '409':
+          description: Conflict. Cannot delete due to existing order or stock dependencies.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /costs:
+    get:
+      summary: Retrieves a paginated list of products/items focused on cost information.
+      operationId: getCosts
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of products/items and their cost details.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/CostListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  # Note: POST, PUT, and DELETE endpoints for costs are typically managed via other resources
+  # (like /products or /composites) but defining them here for completeness based on
+  # the read structure.
+  /costs/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the item to retrieve its cost details.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    get:
+      summary: Retrieves detailed cost information for a single product/item by ID.
+      operationId: getCostById
+      responses:
+        '200':
+          description: Successful response with the item's cost details.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/CostProduct.yml'
+        '404':
+          description: Not Found. The item ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+  /prices:
+    get:
+      summary: Retrieves a paginated list of products with their calculated wholesale and retail pricing.
+      operationId: getPrices
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: _only_ids
+          in: query
+          description: Filter results to include only items with the specified IDs. Provide a comma-separated list of numeric IDs.
+          required: false
+          schema:
+            type: string
+            pattern: '^(\d+,)*\d+$'
+          example: "1,5,10"
+      responses:
+        '200':
+          description: Successful response with the list of products and their pricing details.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/PriceListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+
+  /prices/{id}:
+    parameters:
+      - name: id
+        in: path
+        description: The ID of the item to retrieve its price details.
+        required: true
+        schema:
+          type: integer
+          format: int32
+    get:
+      summary: Retrieves detailed pricing information for a single product/item by ID.
+      operationId: getPriceById
+      responses:
+        '200':
+          description: Successful response with the item's pricing details.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/PriceProduct.yml'
+        '404':
+          description: Not Found. The item ID does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+  /system_log: # NEW ENDPOINT
+    get:
+      summary: Retrieves a paginated list of all system log entries.
+      operationId: getSystemLogs
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: page_size
+          in: query
+          description: The number of items per page.
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Successful response with the list of system logs and pagination metadata.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SystemLogListResponse.yml'
+        '400':
+          description: Bad Request. Invalid query parameters.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: 'schemas/SimpleError.yml'
+components:
+  schemas:
+    BarcodeType1:
+      $ref: 'schemas/BarcodeType1.yml'
+    BarcodeType1Create:
+      $ref: 'schemas/BarcodeType1Create.yml'
+    BarcodeType1ListResponse:
+      $ref: 'schemas/BarcodeType1ListResponse.yml'
+    BarcodeType1Update:
+      $ref: 'schemas/BarcodeType1Update.yml'
+    BarcodeType2:
+      $ref: 'schemas/BarcodeType2.yml'
+    BarcodeType2Create:
+      $ref: 'schemas/BarcodeType2Create.yml'
+    BarcodeType2ListResponse:
+      $ref: 'schemas/BarcodeType2ListResponse.yml'
+    BarcodeType2Update:
+      $ref: 'schemas/BarcodeType2Update.yml'
+    BaseCost:
+      $ref: 'schemas/BaseCost.yml'
+    ComplexCost:
+      $ref: 'schemas/ComplexCost.yml'
+    Composition:
+      $ref: 'schemas/Composition.yml'
+    CompositionComponent:
+      $ref: 'schemas/CompositionComponent.yml'
+    CompositionComponentUpdate:
+      $ref: 'schemas/CompositionComponentUpdate.yml'
+    CompositionProcess:
+      $ref: 'schemas/CompositionProcess.yml'
+    CompositionProcessUpdate:
+      $ref: 'schemas/CompositionProcessUpdate.yml'
+    CompositionUpdateBody:
+      $ref: 'schemas/CompositionUpdateBody.yml'
+    Composite:
+      $ref: 'schemas/Composite.yml'
+    CompositeListResponse:
+      $ref: 'schemas/CompositeListResponse.yml'
+    CompositeUpdate:
+      $ref: 'schemas/CompositeUpdate.yml'
+    CostListResponse:
+      $ref: 'schemas/CostListResponse.yml'
+    CostProduct:
+      $ref: 'schemas/CostProduct.yml'
+    CostPreviewResponse:
+      $ref: 'schemas/CostPreviewResponse.yml'
+    Currency:
+      $ref: 'schemas/Currency.yml'
+    CurrencyCreate:
+      $ref: 'schemas/CurrencyCreate.yml'
+    CurrencyListResponse:
+      $ref: 'schemas/CurrencyListResponse.yml'
+    CurrencyUpdate:
+      $ref: 'schemas/CurrencyUpdate.yml'
+    Discount:
+      $ref: 'schemas/Discount.yml'
+    DiscountCreate:
+      $ref: 'schemas/DiscountCreate.yml'
+    DiscountListResponse:
+      $ref: 'schemas/DiscountListResponse.yml'
+    DiscountUpdate:
+      $ref: 'schemas/DiscountUpdate.yml'
+    Family:
+      $ref: 'schemas/Family.yml'
+    FamilyCreate:
+      $ref: 'schemas/FamilyCreate.yml'
+    FamilyListResponse:
+      $ref: 'schemas/FamilyListResponse.yml'
+    FamilyUpdate:
+      $ref: 'schemas/FamilyUpdate.yml'
+    FixedValue:
+      $ref: 'schemas/FixedValue.yml'
+    FixedValueCreate:
+      $ref: 'schemas/FixedValueCreate.yml'
+    FixedValueListResponse:
+      $ref: 'schemas/FixedValueListResponse.yml'
+    FixedValueUpdate:
+      $ref: 'schemas/FixedValueUpdate.yml'
+    Links:
+      $ref: 'schemas/Links.yml'
+    MarginCost:
+      $ref: 'schemas/MarginCost.yml'
+    MarginPrice:
+      $ref: 'schemas/MarginPrice.yml'
+    Pagination:
+      $ref: 'schemas/Pagination.yml'
+    PriceDetail:
+      $ref: 'schemas/PriceDetail.yml'
+    PriceListResponse:
+      $ref: 'schemas/PriceListResponse.yml'
+    PriceProduct:
+      $ref: 'schemas/PriceProduct.yml'
+    Process:
+      $ref: 'schemas/Process.yml'
+    ProcessCreate:
+      $ref: 'schemas/ProcessCreate.yml'
+    ProcessListResponse:
+      $ref: 'schemas/ProcessListResponse.yml'
+    ProcessUpdate:
+      $ref: 'schemas/ProcessUpdate.yml'
+    Product:
+      $ref: 'schemas/Product.yml'
+    ProductCreate:
+      $ref: 'schemas/ProductCreate.yml'
+    ProductListResponse:
+      $ref: 'schemas/ProductListResponse.yml'
+    ProductUpdate:
+      $ref: 'schemas/ProductUpdate.yml'
+    SimpleError:
+      $ref: 'schemas/SimpleError.yml'
+    SubFamily:
+      $ref: 'schemas/SubFamily.yml'
+    SubFamilyCreate:
+      $ref: 'schemas/SubFamilyCreate.yml'
+    SubFamilyListResponse:
+      $ref: 'schemas/SubFamilyListResponse.yml'
+    SubFamilyUpdate:
+      $ref: 'schemas/SubFamilyUpdate.yml'
+    Surcharge:
+      $ref: 'schemas/Surcharge.yml'
+    SurchargeCreate:
+      $ref: 'schemas/SurchargeCreate.yml'
+    SurchargeListResponse:
+      $ref: 'schemas/SurchargeListResponse.yml'
+    SurchargeUpdate:
+      $ref: 'schemas/SurchargeUpdate.yml'
+    SystemLog: # NEW SCHEMA REFERENCE
+      $ref: 'schemas/SystemLog.yml'
+    SystemLogListResponse: # NEW SCHEMA REFERENCE
+      $ref: 'schemas/SystemLogListResponse.yml'
+    TierDetail:
+      $ref: 'schemas/TierDetail.yml'
+    TieredCost:
+      $ref: 'schemas/TieredCost.yml'
+    TieredPrice:
+      $ref: 'schemas/TieredPrice.yml'
+    TierPriceDetail:
+      $ref: 'schemas/TierPriceDetail.yml'
+    UnitOfMeasure:
+      $ref: 'schemas/UnitOfMeasure.yml'
+    UnitOfMeasureCreate:
+      $ref: 'schemas/UnitOfMeasureCreate.yml'
+    UnitOfMeasureListResponse:
+      $ref: 'schemas/UnitOfMeasureListResponse.yml'
+    UnitOfMeasureUpdate:
+      $ref: 'schemas/UnitOfMeasureUpdate.yml'
+    Vendor:
+      $ref: 'schemas/Vendor.yml'
+    VendorCreate:
+      $ref: 'schemas/VendorCreate.yml'
+    VendorListResponse:
+      $ref: 'schemas/VendorListResponse.yml'
+    VendorUpdate:
+      $ref: 'schemas/VendorUpdate.yml'
+    VolumeDiscount:
+      $ref: 'schemas/VolumeDiscount.yml'
+    VolumeDiscountCreate:
+      $ref: 'schemas/VolumeDiscountCreate.yml'
+    VolumeDiscountListResponse:
+      $ref: 'schemas/VolumeDiscountListResponse.yml'
+    VolumeDiscountUpdate:
+      $ref: 'schemas/VolumeDiscountUpdate.yml'

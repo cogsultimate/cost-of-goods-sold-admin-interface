@@ -1,0 +1,16 @@
+type: object
+description: The standard paginated response structure for the barcode segment list.
+properties:
+  data:
+    type: array
+    description: List of BarcodeType1 objects for the current page.
+    items:
+      $ref: 'BarcodeType1.yml'
+  pagination:
+    $ref: 'Pagination.yml'
+  links:
+    $ref: 'Links.yml'
+required:
+  - data
+  - pagination
+  - links

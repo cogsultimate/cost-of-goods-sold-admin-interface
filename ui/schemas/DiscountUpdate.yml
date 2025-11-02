@@ -1,0 +1,11 @@
+type: object
+description: Schema for updating an existing Discount rule.
+properties:
+  product_id:
+    $ref: 'Discount.yml#/properties/product_id'
+  min_quantity:
+    $ref: 'Discount.yml#/properties/min_quantity'
+  price_retained_perc:
+    $ref: 'Discount.yml#/properties/price_retained_perc'
+required:
+  - updated_by

@@ -1,0 +1,16 @@
+type: object
+description: The standard paginated response structure for the units of measure list.
+properties:
+  data:
+    type: array
+    description: List of UnitOfMeasure objects for the current page.
+    items:
+      $ref: 'UnitOfMeasure.yml'
+  pagination:
+    $ref: 'Pagination.yml'
+  links:
+    $ref: 'Links.yml'
+required:
+  - data
+  - pagination
+  - links

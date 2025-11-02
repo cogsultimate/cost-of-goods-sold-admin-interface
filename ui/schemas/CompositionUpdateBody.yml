@@ -1,0 +1,15 @@
+type: object
+description: The Bill of Materials (BOM) structure for update requests. Cost fields are omitted as they are calculated by the server.
+properties:
+  processes:
+    type: array
+    description: List of high-level processes required to assemble the final composite product.
+    items:
+      $ref: 'CompositionProcessUpdate.yml'
+  components:
+    type: array
+    description: List of components (products/raw materials) required for assembly.
+    items:
+      $ref: 'CompositionComponentUpdate.yml'
+required:
+  - components

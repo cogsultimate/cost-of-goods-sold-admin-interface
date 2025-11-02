@@ -1,0 +1,13 @@
+type: object
+description: Schema for creating a new Currency record.
+properties:
+  description:
+    $ref: 'Currency.yml#/properties/description'
+  exchange_rate:
+    $ref: 'Currency.yml#/properties/exchange_rate'
+  show_on_print:
+    $ref: 'Currency.yml#/properties/show_on_print'
+required:
+  - description
+  - exchange_rate
+  - created_by

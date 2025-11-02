@@ -1,0 +1,16 @@
+type: object
+description: The standard paginated response structure for the system log list.
+properties:
+  data:
+    type: array
+    description: List of SystemLog objects for the current page.
+    items:
+      $ref: 'SystemLog.yml'
+  pagination:
+    $ref: 'Pagination.yml'
+  links:
+    $ref: 'Links.yml'
+required:
+  - data
+  - pagination
+  - links

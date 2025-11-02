@@ -1,0 +1,16 @@
+type: object
+description: The standard paginated response structure for the subfamily list.
+properties:
+  data:
+    type: array
+    description: List of SubFamily objects for the current page.
+    items:
+      $ref: 'SubFamily.yml'
+  pagination:
+    $ref: 'Pagination.yml'
+  links:
+    $ref: 'Links.yml'
+required:
+  - data
+  - pagination
+  - links

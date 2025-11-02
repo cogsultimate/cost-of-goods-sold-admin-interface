@@ -1,0 +1,14 @@
+type: object
+description: Schema for creating a new Surcharge record.
+properties:
+  percentage:
+    $ref: 'Surcharge.yml#/properties/percentage'
+  code:
+    $ref: 'Surcharge.yml#/properties/code'
+  description:
+    $ref: 'Surcharge.yml#/properties/description'
+required:
+  - percentage
+  - code
+  - description
+  - created_by

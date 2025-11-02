@@ -1,0 +1,13 @@
+type: object
+description: Schema for creating a new FixedValue record.
+properties:
+  description:
+    $ref: 'FixedValue.yml#/properties/description'
+  cost:
+    $ref: 'FixedValue.yml#/properties/cost'
+  active:
+    $ref: 'FixedValue.yml#/properties/active'
+required:
+  - description
+  - cost
+  - created_by

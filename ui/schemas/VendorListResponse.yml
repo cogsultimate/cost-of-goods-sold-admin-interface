@@ -1,0 +1,16 @@
+type: object
+description: The standard paginated response structure for the vendor list.
+properties:
+  data:
+    type: array
+    description: List of Vendor objects for the current page.
+    items:
+      $ref: 'Vendor.yml'
+  pagination:
+    $ref: 'Pagination.yml'
+  links:
+    $ref: 'Links.yml'
+required:
+  - data
+  - pagination
+  - links

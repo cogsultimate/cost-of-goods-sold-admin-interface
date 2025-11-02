@@ -1,0 +1,14 @@
+type: object
+description: Schema for creating a new VolumeDiscount record.
+properties:
+  product_id:
+    $ref: 'VolumeDiscount.yml#/properties/product_id'
+  min_quantity:
+    $ref: 'VolumeDiscount.yml#/properties/min_quantity'
+  price_retained_perc:
+    $ref: 'VolumeDiscount.yml#/properties/price_retained_perc'
+required:
+  - product_id
+  - min_quantity
+  - price_retained_perc
+  - created_by
